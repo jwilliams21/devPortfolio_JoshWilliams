@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import Badge from './Badge';
 import Button from './Button';
 
-const ProjectCard = ({ image, title, description, badges, demoLink, codeLink, className }) => {
+const ProjectCard = ({ image, title, description, badges, demoLink, codeLink, status, className }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const descriptionRef = useRef(null);
@@ -23,22 +23,25 @@ const ProjectCard = ({ image, title, description, badges, demoLink, codeLink, cl
   return (
     <div className="mx-auto md:my-4 lg:mx-8 rounded-lg hover:shadow-lg min-h-125 h-auto w-7/8 flex flex-col border border-slate-300 bg-white transition-all duration-300">
       <div className="p-4">
-        <div className="w-full flex flex-col justify-center items-center mx-auto h-42 xl:h-72 shrink-0 overflow-hidden rounded-xl">
+        <div className={`w-full flex flex-col justify-center items-center mx-auto h-42 xl:h-72 shrink-0 overflow-hidden rounded-xl ${status === 'Building' ? 'relative' : ''}`}>
           <img 
             src={image} 
             alt={title} 
-            className={`w-full h-full object-cover ${className || ''}`} 
+            className={`w-full h-full object-cover ${className || ''} ${status === 'Building' ? 'opacity-50' : ''}`} 
           />
+          {status === 'Building' ? <p 
+          className='absolute top-2 right-2 px-2.5 py-1 text-xs uppercase rounded-lg font-bold bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 text-gray-200'>
+          Building</p> 
+          : ''}
         </div>
       </div>
       <div className="p-4 text-slate-900 flex flex-col grow">
-        <h1 className="text-2xl font-semibold mb-2">{title}</h1>
+        <h1 className={`text-2xl font-semibold mb-2 ${status === 'Building' ? 'opacity-50' : ''}`}>{title}</h1>
         <div className="relative mt-2">
           <p
             ref={descriptionRef}
-            className={`text-sm text-slate-800 leading-relaxed ${
-              !isExpanded ? 'line-clamp-3' : ''
-            }`}
+            className={`text-sm text-slate-800 leading-relaxed ${!isExpanded ? 'line-clamp-3' : '' }
+             ${status === 'Building' ? 'opacity-50' : ''}`}
           >
             {description}
           </p>

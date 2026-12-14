@@ -13,6 +13,7 @@ export default function Projects() {
                     badges={["React", "Tailwind CSS"]}
                     demoLink='https://fi-plannr.netlify.app/'
                     codeLink='https://github.com/jwilliams21/fi-plannr'
+                    status='Live'
                 />
                 <ProjectCard 
                     image="./images/nextup_logo.jpg"
@@ -21,6 +22,7 @@ export default function Projects() {
                     badges={["React", "Tailwind CSS"]}
                     demoLink='https://nextup-extension.netlify.app/'
                     codeLink='https://github.com/jwilliams21/nextup'
+                    status='Live'
                 />
                 <ProjectCard 
                     image="./images/reelWinners_fullLogo.jpg"
@@ -29,6 +31,7 @@ export default function Projects() {
                     badges={["React", "Tailwind CSS"]}
                     demoLink='https://reelwinners.netlify.app/'
                     codeLink='https://github.com/jwilliams21/reel-winners'
+                    status='Building'
                 />
                 {/* <ProjectCard 
                     image="./images/firemovement_placeholder.jpg"
