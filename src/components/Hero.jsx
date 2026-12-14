@@ -12,7 +12,7 @@ export default function Hero() {
             </h1>
             <div className="max-w-2xl px-4 pb-12">
                 <h2 className="text-2xl md:text-4xl font-semibold text-center wrap-break-word leading-tight">
-                    Building user-centric React applications with a focus on scalable code and strategic technical leadership.
+                    Delivering scalable React experiences through user-focused design and technical leadership.
                 </h2>
             </div>
             <div className="text-base md:text-lg flex flex-col md:flex-row gap-4 md:gap-8 px-4">
